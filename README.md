@@ -1,147 +1,250 @@
-# 🚦 TrafficVision-AI
+# 🚦 Traffic Minds
 
-A Deep Learning based Traffic Near-Miss Analytics System developed using **YOLO**, **ByteTrack**, **OpenCV**, and **PyTorch**.
+### AI-Powered Traffic Risk Detection and Monitoring System
 
-The system performs real-time vehicle detection, tracking, speed estimation, interaction analysis, and collision risk assessment from traffic surveillance videos.
+Traffic Minds is an intelligent traffic monitoring system
+that uses computer vision, deep learning, and multi-object
+tracking to identify potentially dangerous traffic situations.
 
----
+The system processes traffic videos, detects vehicles,
+tracks their movement, estimates traffic parameters, and
+classifies potential risks through an interactive dashboard.
 
-## Features
+## ✨ Key Features
 
-- Vehicle Detection (YOLO)
-- Multi-Object Tracking (ByteTrack)
-- Vehicle Speed Estimation
-- Pixel-to-Meter Scaling
-- Near-Miss Detection
-- Collision Risk Analysis
-- Real-Time Analytics Dashboard
-- Live Conflict Waveform
-- Vehicle Speed Logging
-- GPU (CUDA) Support
+- AI-powered vehicle detection using YOLO26
+- Multi-object tracking using ByteTrack
+- Unique vehicle tracking IDs
+- Vehicle speed estimation
+- Inter-vehicle distance estimation
+- Vehicle trajectory analysis
+- Traffic risk classification
+- Live annotated video monitoring
+- Uploaded video analysis
+- Interactive risk analytics
+- Automated traffic analysis reports
+- Responsive React dashboard
+- FastAPI backend integration
 
----
+## 🧠 System Architecture
 
-## Demo
-
-### Input
-
-Traffic surveillance video
-
-↓
-
-### Output
-
-Annotated traffic video with:
-
-- Vehicle IDs
-- Speed (km/h)
-- Collision Risk
-- Interaction Lines
-- Dashboard
-- Live Waveform
-
-↓
-
-Vehicle speed log
-
-```
-Vehicle Speeds
-
-ID: 2  Speed: 34.8 km/h
-ID: 7  Speed: 49.5 km/h
-ID: 11 Speed: 26.7 km/h
+```mermaid
+flowchart TD
+    A[Traffic Video Input] --> B[Frame Extraction]
+    B --> C[Vehicle Detection - YOLO26]
+    C --> D[Multi-Object Tracking - ByteTrack]
+    D --> E[Trajectory Extraction]
+    E --> F[Traffic Parameter Estimation]
+    F --> G[Risk Assessment]
+    G --> H[Risk Classification]
+    H --> I[FastAPI Backend]
+    I --> J[React Dashboard]
+    J --> K[Live Monitoring]
+    J --> L[Risk Analytics]
+    J --> M[Traffic Reports]
 ```
 
----
+## 🛠️ Technology Stack
 
-# Folder Structure
+| Component | Technology |
+|-----------|------------|
+| Programming Language | Python, JavaScript |
+| Object Detection | Ultralytics YOLO26 |
+| Object Tracking | ByteTrack |
+| Deep Learning | PyTorch |
+| Video Processing | OpenCV |
+| Numerical Computation | NumPy |
+| Backend | FastAPI |
+| API Server | Uvicorn |
+| Frontend | React.js |
+| Build Tool | Vite |
+| Data Visualization | Recharts |
+| API Communication | Axios |
+| Icons | Lucide React |
 
-```
-TrafficVision-AI/
+## 📁 Project Structure
+
+```text
+Traffic-Minds/
+├── backend/
+│   ├── api.py
+│   └── processor.py
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
 ├── models/
-├── videos/
+│   └── README.md
 ├── output/
+├── videos/
 ├── main.py
 ├── requirements.txt
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
----
+## ⚙️ Prerequisites
 
-# Installation
+The project was developed using:
 
-```bash
-git clone https://github.com/yourusername/TrafficVision-AI.git
+- Python 3.14.6
+- Node.js 24.14.0
+- npm 11.9.0
+- Git
 
-cd TrafficVision-AI
+A dedicated GPU is optional but recommended for faster
+video processing.
 
-pip install -r requirements.txt
+## 🚀 Installation Guide
+
+### Step 1: Clone the Repository
+
+```powershell
+git clone https://github.com/ketanpandey315/Traffic-Minds.git
+cd Traffic-Minds
 ```
 
----
+### Step 2: Create a Python Virtual Environment
 
-# Run
-
-```bash
-python main.py
+```powershell
+python -m venv venv
 ```
 
----
+### Step 3: Install Python Dependencies
 
-# Technologies
+```powershell
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-- Python
-- PyTorch
-- YOLO
-- ByteTrack
-- OpenCV
-- CUDA
+### Step 4: Download YOLO Model
 
----
+```powershell
+.\venv\Scripts\python.exe -c "from ultralytics import YOLO; YOLO('models/yolo26m.pt')"
+```
 
-# Outputs
+The required model should be available at:
 
-- Annotated Video
-- Vehicle Speed Log
-- Traffic Dashboard
-- Collision Risk Analysis
-- Live Interaction Waveform
+```text
+models/yolo26m.pt
+```
 
----
+An internet connection is required for the initial download.
 
-# Future Improvements
+### Step 5: Install Frontend Dependencies
 
-- Perspective Transformation
-- Homography-based Speed Estimation
-- Automatic Incident Detection
-- Vehicle Counting
-- Lane Detection
-- Traffic Density Estimation
-- Heatmap Visualization
-- Export CSV Analytics
+```powershell
+cd frontend
+npm.cmd install
+cd ..
+```
 
----
+## ▶️ Running the Application
 
-# Credits
+Open two separate terminals in VS Code.
 
-## Developer
+### Terminal 1: Start Backend
 
-**Kiran Kumar Sahu**
+From the project root directory:
 
-Designed and implemented the complete software architecture, source code, analytics pipeline, visualization, and documentation.
+```powershell
+.\venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
+```
 
----
+Backend API:
 
-## Sample Video
+http://127.0.0.1:8000
 
-Traffic footage courtesy of **Pexels**.
+API documentation:
 
-https://www.pexels.com/video/aerial-view-of-urban-traffic-flow-30862941/
+http://127.0.0.1:8000/docs
 
-Used for research and demonstration purposes.
+### Terminal 2: Start Frontend
 
----
+```powershell
+cd frontend
+npm.cmd run dev
+```
 
-## License
+Open the dashboard in your browser:
 
-MIT License
+http://localhost:5173
+
+## 📊 Dashboard Modules
+
+| Module | Description |
+|--------|-------------|
+| Overview | Overall traffic monitoring summary |
+| Live Monitor | Annotated video monitoring during processing |
+| Video Analysis | Upload and analyze traffic videos |
+| Risk Analytics | Visualize traffic risk statistics |
+| Reports | Review generated traffic analysis results |
+
+## 🚨 Risk Classification
+
+| Risk Level | Description |
+|------------|-------------|
+| 🟢 Low | Normal traffic conditions |
+| 🟡 Medium | Potentially unsafe vehicle interactions |
+| 🔴 High | Dangerous vehicle proximity or interactions |
+
+Risk classifications are based on the implemented
+traffic analysis logic.
+
+## ⚠️ Current Limitations
+
+- Processing speed depends on available hardware.
+- CPU-based inference may be slower than GPU inference.
+- Speed and distance estimates depend on camera perspective
+  and calibration assumptions.
+- Detection accuracy depends on video quality, lighting,
+  and vehicle visibility.
+- Live monitoring currently processes uploaded videos
+  rather than direct CCTV or RTSP streams.
+- The system is a research prototype and is not intended
+  to replace certified traffic safety systems.
+
+## 🔮 Future Scope
+
+- Real-time CCTV and RTSP integration
+- Accident prediction using temporal deep learning
+- Camera calibration for improved distance estimation
+- Multi-camera traffic monitoring
+- Automated emergency alerts
+- Cloud-based deployment
+- Integration with intelligent transportation systems
+
+## 👨‍💻 Project Development
+
+**Ketan Pandey**
+
+Traffic Minds enhancements:
+
+- FastAPI backend integration
+- React-based interactive dashboard
+- Live video monitoring
+- Traffic risk visualization
+- Video analysis and reporting interface
+
+## 🙏 Acknowledgements
+
+This project builds upon the original TrafficVision-AI
+repository developed by kiran0198.
+
+Original repository:
+https://github.com/kiran0198/TrafficVision-AI
+
+Special acknowledgement to the open-source communities
+behind Ultralytics, PyTorch, OpenCV, FastAPI, and React.
+
+## 📜 License
+
+The original TrafficVision-AI source code is distributed
+under the MIT License.
+
+The original copyright and license notice are retained
+in the LICENSE file.
+
+Third-party libraries and model weights remain subject
+to their respective licensing terms.

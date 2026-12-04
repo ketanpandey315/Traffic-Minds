@@ -1,5 +1,14 @@
-ultralytics
-opencv-python
-torch
-torchvision
-numpy
+# Computer Vision and Deep Learning
+ultralytics==8.4.215
+opencv-python==5.0.0.93
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+
+# Object Tracking
+lap==0.5.14
+
+# Backend API
+fastapi==0.163.1
+uvicorn==0.54.0
+python-multipart==0.0.34

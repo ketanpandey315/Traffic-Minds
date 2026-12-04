@@ -1,0 +1,46 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+build/
+
+# Generated outputs
+output/*
+!output/README.md
+uploads/
+
+# Input videos
+videos/*.mp4
+videos/*.avi
+videos/*.mov
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Log files
+*.log
+error_log.txt
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
